@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="clarioGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#clarioGrad)" />
+  <path
+    d="M46 31.2a14 14 0 0 1-1.5 6.3A14.2 14.2 0 0 1 31.8 45a14 14 0 0 1-6.3-1.5L16 46.5l3.1-9.5a14 14 0 0 1-1.5-6.3A14.2 14.2 0 0 1 25.5 18a14 14 0 0 1 6.3-1.5h.8A14.1 14.1 0 0 1 46 30.4z"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
