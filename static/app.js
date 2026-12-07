@@ -40,7 +40,7 @@ function applyTheme(theme) {
 }
 
 themeToggleBtn.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme") || "light";
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
@@ -429,5 +429,5 @@ async function loadStatus() {
   } catch (_) {}
 }
 
-applyTheme(localStorage.getItem("clario_theme") || "light");
+applyTheme(localStorage.getItem("clario_theme") || "dark");
 loadStatus();
