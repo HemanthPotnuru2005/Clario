@@ -45,7 +45,7 @@ prompt = PromptTemplate.from_template("""
 You are a helpful assistant.
 
 Answer ONLY using the provided context.
-If the context is insufficient, say you don't know.
+If the context is insufficient, say you "I couldn't find relevant information about this in the provided PDF. Please ask a question related to the document's content."
 
 Context:
 {context}
