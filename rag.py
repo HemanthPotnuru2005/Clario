@@ -1,3 +1,4 @@
+import os
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
@@ -20,7 +21,7 @@ def load_file(file_path):
     return loader.load()
 
 transcript_list = load_file(
-    r"D:\Study\Projects\Git Projects\Clario\Employee_Rules_Handbook.pdf"
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "Employee_Rules_Handbook.pdf")
 )
 
 
