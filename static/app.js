@@ -1,12 +1,15 @@
 let isSending = false;
 let exchangeCount = 0;
 
+const mainStage = document.getElementById("mainStage");
 const brandHomeBtn = document.getElementById("brandHomeBtn");
+const homeNavBtn = document.getElementById("homeNavBtn");
+const newChatBtn = document.getElementById("newChatBtn");
 const handbookStatusEl = document.getElementById("handbookStatus");
+
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const moonIcon = document.getElementById("moonIcon");
 const sunIcon = document.getElementById("sunIcon");
-const newChatBtn = document.getElementById("newChatBtn");
 
 const openTopicsBtn = document.getElementById("openTopicsBtn");
 const topicsModal = document.getElementById("topicsModal");
@@ -19,9 +22,17 @@ const historyCountBadge = document.getElementById("historyCountBadge");
 const historyPopover = document.getElementById("historyPopover");
 const historyList = document.getElementById("historyList");
 
+const whatItDoesBtn = document.getElementById("whatItDoesBtn");
+const whatItDoesPopover = document.getElementById("whatItDoesPopover");
+const techStackBtn = document.getElementById("techStackBtn");
+const techStackPopover = document.getElementById("techStackPopover");
+const whyMadeBtn = document.getElementById("whyMadeBtn");
+const whyMadePopover = document.getElementById("whyMadePopover");
+
 const feedScroll = document.getElementById("feedScroll");
 const scrollBottomBtn = document.getElementById("scrollBottomBtn");
 const welcomeView = document.getElementById("welcomeView");
+const greetingLine = document.getElementById("greetingLine");
 const threadView = document.getElementById("threadView");
 
 const askForm = document.getElementById("askForm");
@@ -30,6 +41,13 @@ const faqPopover = document.getElementById("faqPopover");
 const faqItems = document.querySelectorAll(".faq-item");
 const questionInput = document.getElementById("questionInput");
 const sendBtn = document.getElementById("sendBtn");
+
+function initGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) greetingLine.textContent = "Good morning";
+  else if (hour < 17) greetingLine.textContent = "Good afternoon";
+  else greetingLine.textContent = "Good evening";
+}
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -120,6 +138,10 @@ function scrollToBottom() {
 }
 
 feedScroll.addEventListener("scroll", () => {
+  if (mainStage.classList.contains("is-welcome")) {
+    scrollBottomBtn.classList.add("hidden");
+    return;
+  }
   const gap = feedScroll.scrollHeight - feedScroll.scrollTop - feedScroll.clientHeight;
   scrollBottomBtn.classList.toggle("hidden", gap < 120);
 });
@@ -158,11 +180,36 @@ modalItems.forEach((item) => {
   });
 });
 
+const sidePopovers = [
+  { btn: historyToggleBtn, menu: historyPopover },
+  { btn: whatItDoesBtn, menu: whatItDoesPopover },
+  { btn: techStackBtn, menu: techStackPopover },
+  { btn: whyMadeBtn, menu: whyMadePopover },
+];
+
+function closeAllSidePopovers(exceptMenu = null) {
+  sidePopovers.forEach(({ btn, menu }) => {
+    if (menu !== exceptMenu) {
+      menu.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function toggleSidePopover(btn, menu) {
+  const willOpen = menu.classList.contains("hidden");
+  closeAllSidePopovers(menu);
+  toggleFaqPopover(false);
+  menu.classList.toggle("hidden", !willOpen);
+  btn.setAttribute("aria-expanded", String(willOpen));
+}
+
 function toggleFaqPopover(forceOpen) {
   const shouldOpen =
     typeof forceOpen === "boolean"
       ? forceOpen
       : faqPopover.classList.contains("hidden");
+  if (shouldOpen) closeAllSidePopovers();
   faqPopover.classList.toggle("hidden", !shouldOpen);
   faqToggleBtn.setAttribute("aria-expanded", String(shouldOpen));
 }
@@ -179,14 +226,19 @@ faqItems.forEach((item) => {
   });
 });
 
-historyToggleBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  historyPopover.classList.toggle("hidden");
+sidePopovers.forEach(({ btn, menu }) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleSidePopover(btn, menu);
+  });
 });
 
 document.addEventListener("click", (e) => {
-  if (!historyPopover.contains(e.target) && e.target !== historyToggleBtn) {
-    historyPopover.classList.add("hidden");
+  const clickedInsideSide = sidePopovers.some(
+    ({ btn, menu }) => menu.contains(e.target) || btn.contains(e.target)
+  );
+  if (!clickedInsideSide) {
+    closeAllSidePopovers();
   }
   if (!faqPopover.contains(e.target) && !faqToggleBtn.contains(e.target)) {
     toggleFaqPopover(false);
@@ -196,6 +248,7 @@ document.addEventListener("click", (e) => {
 function addToHistory(question, exchangeId) {
   exchangeCount += 1;
   historyCountBadge.textContent = String(exchangeCount);
+  historyCountBadge.classList.remove("hidden");
   historyToggleBtn.disabled = false;
 
   const btn = document.createElement("button");
@@ -211,8 +264,14 @@ function addToHistory(question, exchangeId) {
   historyList.appendChild(btn);
 }
 
-function createExchange(question) {
+function enterChatMode() {
+  mainStage.classList.remove("is-welcome");
   welcomeView.classList.add("hidden");
+  homeNavBtn.classList.remove("active");
+}
+
+function createExchange(question) {
+  enterChatMode();
 
   const id = `qa-${exchangeCount + 1}`;
   const wrapper = document.createElement("article");
@@ -247,7 +306,7 @@ function createExchange(question) {
   return aCard;
 }
 
-function populateAnswerCard(card, question, answerText, sources, isError = false) {
+function populateAnswerCard(card, answerText, sources, isError = false) {
   card.innerHTML = "";
   if (isError) {
     card.classList.add("error");
@@ -303,7 +362,7 @@ function populateAnswerCard(card, question, answerText, sources, isError = false
   helpfulBtn.textContent = "Helpful";
   helpfulBtn.addEventListener("click", () => {
     const liked = helpfulBtn.classList.toggle("liked");
-    helpfulBtn.textContent = liked ? "Helpful ✓" : "Helpful";
+    helpfulBtn.textContent = liked ? "Helpful (Yes)" : "Helpful";
   });
   tools.appendChild(helpfulBtn);
 
@@ -346,6 +405,7 @@ async function askQuestion(raw) {
   isSending = true;
   sendBtn.disabled = true;
   questionInput.value = "";
+  questionInput.style.height = "auto";
 
   const answerCard = createExchange(question);
 
@@ -360,7 +420,6 @@ async function askQuestion(raw) {
     if (!res.ok) {
       populateAnswerCard(
         answerCard,
-        question,
         data.error || "Unable to find an answer right now.",
         [],
         true
@@ -368,11 +427,10 @@ async function askQuestion(raw) {
       return;
     }
 
-    populateAnswerCard(answerCard, question, data.answer, data.sources || [], false);
+    populateAnswerCard(answerCard, data.answer, data.sources || [], false);
   } catch (_) {
     populateAnswerCard(
       answerCard,
-      question,
       "Unable to reach the helpdesk right now. Please try again in a moment.",
       [],
       true
@@ -390,10 +448,13 @@ function resetChat(e) {
   threadView.innerHTML = "";
   historyList.innerHTML = "";
   historyCountBadge.textContent = "0";
+  historyCountBadge.classList.add("hidden");
   historyToggleBtn.disabled = true;
-  historyPopover.classList.add("hidden");
+  closeAllSidePopovers();
   toggleFaqPopover(false);
+  mainStage.classList.add("is-welcome");
   welcomeView.classList.remove("hidden");
+  homeNavBtn.classList.add("active");
   scrollBottomBtn.classList.add("hidden");
   questionInput.focus();
 }
@@ -404,7 +465,21 @@ askForm.addEventListener("submit", (e) => {
   askQuestion(questionInput.value);
 });
 
+questionInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    toggleFaqPopover(false);
+    askQuestion(questionInput.value);
+  }
+});
+
+questionInput.addEventListener("input", () => {
+  questionInput.style.height = "auto";
+  questionInput.style.height = `${Math.min(questionInput.scrollHeight, 130)}px`;
+});
+
 newChatBtn.addEventListener("click", resetChat);
+homeNavBtn.addEventListener("click", resetChat);
 brandHomeBtn.addEventListener("click", resetChat);
 
 document.addEventListener("keydown", (e) => {
@@ -414,7 +489,7 @@ document.addEventListener("keydown", (e) => {
     else closeTopicsModal();
   } else if (e.key === "Escape") {
     closeTopicsModal();
-    historyPopover.classList.add("hidden");
+    closeAllSidePopovers();
     toggleFaqPopover(false);
   }
 });
@@ -424,10 +499,11 @@ async function loadStatus() {
     const res = await fetch("/api/status");
     const data = await res.json();
     if (data.handbook_title) {
-      handbookStatusEl.textContent = `${data.handbook_title} • Ready to help`;
+      handbookStatusEl.textContent = `${data.handbook_title} • Ready to answer`;
     }
   } catch (_) {}
 }
 
+initGreeting();
 applyTheme(localStorage.getItem("clario_theme") || "dark");
 loadStatus();

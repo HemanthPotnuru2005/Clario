@@ -7,67 +7,124 @@
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
-  <div class="page-bg" aria-hidden="true"></div>
+  <div class="ambient-canvas" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <a href="#" id="brandHomeBtn" class="brand" aria-label="Clario Home">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>Clario</strong>
-          <span>Employee Helpdesk</span>
-        </span>
-      </a>
+  <div class="frame-shell">
+    <!-- Left Icon Rail (Top Bar on Mobile) -->
+    <aside class="icon-rail" aria-label="Primary navigation">
+      <div class="rail-top">
+        <a href="#" id="brandHomeBtn" class="rail-brand" title="Clario Home">CLARIO</a>
+        <div class="rail-divider" aria-hidden="true"></div>
 
-      <div class="nav-center">
-        <button type="button" id="openTopicsBtn" class="nav-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <span>Browse Topics</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-
-        <div class="history-dropdown-wrap">
-          <button type="button" id="historyToggleBtn" class="nav-pill" disabled>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
+        <nav class="rail-nav">
+          <button type="button" id="homeNavBtn" class="rail-btn active" title="Home / New chat" aria-label="Home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
-            <span>Recent</span>
-            <span id="historyCountBadge" class="count-chip">0</span>
           </button>
-          <div id="historyPopover" class="popover-menu hidden" role="menu">
-            <div class="popover-title">Asked this session</div>
-            <div id="historyList" class="popover-items"></div>
+
+          <button type="button" id="openTopicsBtn" class="rail-btn" title="Browse Topics (Ctrl+K)" aria-label="Browse Topics">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <div class="rail-popover-anchor">
+            <button type="button" id="historyToggleBtn" class="rail-btn" title="Recent questions" aria-label="Recent questions" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="historyCountBadge" class="rail-badge hidden">0</span>
+            </button>
+
+            <div id="historyPopover" class="popover-menu hidden" role="menu">
+              <div class="popover-title">Asked this session</div>
+              <div id="historyList" class="popover-items"></div>
+            </div>
           </div>
-        </div>
+
+          <button type="button" id="newChatBtn" class="rail-btn" title="New conversation" aria-label="New conversation">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+
+          <div class="rail-divider" aria-hidden="true"></div>
+
+          <!-- What it does (i button) -->
+          <div class="rail-popover-anchor">
+            <button type="button" id="whatItDoesBtn" class="rail-btn" title="What Clario does" aria-label="What Clario does" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+
+            <div id="whatItDoesPopover" class="popover-menu rail-info-popover hidden" role="dialog" aria-label="What Clario does">
+              <div class="popover-title">What Clario Is Doing</div>
+              <div class="info-popover-body">
+                <p>
+                  Clario is an employee self-service policy assistant. Instead of waiting for HR or your team lead, you can ask questions in plain language and get short, direct answers.
+                </p>
+                <ul class="info-list">
+                  <li><strong>Reads:</strong> Searches the official Employee Rules Handbook.</li>
+                  <li><strong>Finds:</strong> Pulls the top matching policy sections for your question.</li>
+                  <li><strong>Answers:</strong> Explains only what is in the handbook, with viewable source references.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech stack & how it works -->
+          <div class="rail-popover-anchor">
+            <button type="button" id="techStackBtn" class="rail-btn" title="Tech stack &amp; how it works" aria-label="Tech stack and how it works" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </button>
+
+            <div id="techStackPopover" class="popover-menu rail-info-popover wide-popover hidden" role="dialog" aria-label="Tech stack and how it works">
+              <div class="popover-title">Tech Stack</div>
+              <div class="stack-tags">
+                <span class="stack-tag">Python &amp; Flask</span>
+                <span class="stack-tag">LangChain</span>
+                <span class="stack-tag">LangGraph</span>
+                <span class="stack-tag">FAISS Vector DB</span>
+                <span class="stack-tag">Gemini Embeddings</span>
+                <span class="stack-tag">Groq LLM</span>
+                <span class="stack-tag">PyPDF</span>
+                <span class="stack-tag">HTML / CSS / JS</span>
+              </div>
+
+              <div class="popover-title" style="margin-top: 10px;">How It Works</div>
+              <ol class="info-steps">
+                <li><strong>Load &amp; Split:</strong> Extracts text from the handbook PDF and splits it into searchable chunks.</li>
+                <li><strong>Embed &amp; Index:</strong> Converts chunks into vector embeddings and stores them in FAISS.</li>
+                <li><strong>Retrieve:</strong> Matches your question against the 4 most relevant handbook sections.</li>
+                <li><strong>Respond:</strong> Sends those sections to the LangGraph LLM pipeline to return a clear, grounded answer.</li>
+              </ol>
+            </div>
+          </div>
+        </nav>
       </div>
 
-      <div class="nav-actions">
-        <button type="button" id="newChatBtn" class="nav-pill accent-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>New Chat</span>
-        </button>
-
-        <button type="button" id="themeToggleBtn" class="icon-circle" aria-label="Toggle theme" title="Switch light or dark theme">
-          <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="rail-bottom">
+        <button type="button" id="themeToggleBtn" class="rail-btn" title="Switch light or dark mode" aria-label="Switch theme">
+          <svg id="moonIcon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg id="sunIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -79,114 +136,150 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
-      </div>
-    </div>
-  </header>
 
-  <!-- Main Centered Workspace -->
-  <main class="workspace">
-    <div id="feedScroll" class="feed-scroll">
-      <!-- Editorial Welcome -->
-      <section id="welcomeView" class="welcome-view">
-        <div class="status-pill">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="handbookStatus">Company Handbook &bull; Ready to help</span>
-        </div>
-
-        <h1 id="heroHeadline" class="hero-headline">
-          Everything about workplace rules, answered in seconds.
-        </h1>
-        <p class="hero-subtitle">
-          Skip waiting on HR or your team lead. Ask Clario about working hours, leave, remote work, or office conduct—backed directly by our official handbook.
-        </p>
-      </section>
-
-      <!-- Conversation Thread -->
-      <section id="threadView" class="thread-view" aria-live="polite"></section>
-    </div>
-
-    <!-- Floating Scroll Button -->
-    <button type="button" id="scrollBottomBtn" class="scroll-fab hidden" aria-label="Scroll to latest answer">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <polyline points="19 12 12 19 5 12"></polyline>
-      </svg>
-    </button>
-
-    <!-- Docked Bottom Prompt Bar -->
-    <div class="dock-wrap">
-      <div class="ask-container">
-        <!-- Frequently Asked Questions Popover (anchored to left idea button) -->
-        <div id="faqPopover" class="faq-popover hidden" role="menu" aria-label="Frequently asked questions">
-          <div class="faq-popover-header">
-            <span>Frequently Asked Questions</span>
-          </div>
-          <div class="faq-popover-list">
-            <button type="button" class="faq-item" data-q="What are the working hours and late arrival rules?">
-              <strong>Working Hours &amp; Grace Period</strong>
-              <span>Shift timing, lunch breaks, and monthly late arrivals</span>
-            </button>
-            <button type="button" class="faq-item" data-q="What types of leave and holidays are available?">
-              <strong>Leave &amp; Public Holidays</strong>
-              <span>Casual, sick, bereavement, marriage, and annual holidays</span>
-            </button>
-            <button type="button" class="faq-item" data-q="How do I apply for leave or inform my manager if I am sick?">
-              <strong>Applying for Leave &amp; Sick Notice</strong>
-              <span>Advance notice, manager approval, and emergency steps</span>
-            </button>
-            <button type="button" class="faq-item" data-q="What are the attendance and work from home rules?">
-              <strong>Work From Home &amp; Attendance</strong>
-              <span>Remote eligibility, short leave, and check-in rules</span>
-            </button>
-            <button type="button" class="faq-item" data-q="What are the workplace conduct and dress code rules?">
-              <strong>Workplace Conduct &amp; Dress Code</strong>
-              <span>Standards across office, travel, and online work</span>
-            </button>
-          </div>
-        </div>
-
-        <form id="askForm" class="ask-bar">
-          <button
-            type="button"
-            id="faqToggleBtn"
-            class="idea-btn"
-            title="Frequently asked questions"
-            aria-label="Show frequently asked questions"
-            aria-expanded="false"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18h6"></path>
-              <path d="M10 22h4"></path>
-              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+        <!-- Account / Why Clario Was Made -->
+        <div class="rail-popover-anchor">
+          <button type="button" id="whyMadeBtn" class="account-logo-btn" title="Why Clario was made" aria-label="About Clario and why it was made" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
             </svg>
           </button>
 
-          <input
-            type="text"
-            id="questionInput"
-            autocomplete="off"
-            placeholder="Ask any question about policies, leave, hours, or onboarding..."
-            aria-label="Ask an employee question"
-            required
-          />
-          <button type="submit" id="sendBtn" class="ask-submit" aria-label="Ask Clario">
-            <span>Ask</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </form>
+          <div id="whyMadePopover" class="popover-menu rail-info-popover bottom-anchored hidden" role="dialog" aria-label="Why Clario was made">
+            <div class="about-brand-head">
+              <span class="about-logo-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <div>
+                <strong>Clario</strong>
+                <span>Less searching, more clarity</span>
+              </div>
+            </div>
+            <div class="info-popover-body">
+              <p>
+                <strong>Why it was made:</strong> When an employee joins a company, they have everyday questions about leave, timings, remote work, and conduct. Clario lets them get instant, accurate answers directly from the company handbook instead of waiting on HR or their team lead.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="dock-footnote">
-        <span>Answers strictly from the verified Company Handbook</span>
-        <span>&bull;</span>
-        <span>For personal exceptions, contact HR or your manager</span>
-      </div>
-    </div>
-  </main>
+    </aside>
 
-  <!-- Policy Topic Command Palette Modal -->
+    <!-- Main Stage -->
+    <main id="mainStage" class="main-stage is-welcome">
+      <div id="feedScroll" class="feed-scroll">
+        <!-- Welcome Centerpiece -->
+        <section id="welcomeView" class="welcome-view">
+          <div class="orb-wrap" aria-hidden="true">
+            <div class="plasma-orb">
+              <span class="orb-layer orb-a"></span>
+              <span class="orb-layer orb-b"></span>
+              <span class="orb-sheen"></span>
+            </div>
+          </div>
+
+          <p id="greetingLine" class="greeting-sub">Hi, Welcome</p>
+          <h1 class="hero-title">How can I help today?</h1>
+          <p class="hero-caption">
+            I&rsquo;m here to help &mdash; from quick policy answers to clear onboarding guidance.
+          </p>
+        </section>
+
+        <!-- Conversation Thread -->
+        <section id="threadView" class="thread-view" aria-live="polite"></section>
+      </div>
+
+      <!-- Floating Scroll Button -->
+      <button type="button" id="scrollBottomBtn" class="scroll-fab hidden" aria-label="Scroll to latest answer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </button>
+
+      <!-- Two-Tier Glass Composer -->
+      <div class="composer-dock">
+        <div class="composer-shell-wrap">
+          <!-- Frequently Asked Questions Popover (anchored to left Idea button) -->
+          <div id="faqPopover" class="faq-popover hidden" role="menu" aria-label="Frequently asked questions">
+            <div class="faq-popover-header">Frequently Asked Questions</div>
+            <div class="faq-popover-list">
+              <button type="button" class="faq-item" data-q="What are the working hours and late arrival rules?">
+                <strong>Working Hours &amp; Grace Period</strong>
+                <span>Shift timing, lunch breaks, and monthly late arrivals</span>
+              </button>
+              <button type="button" class="faq-item" data-q="What types of leave and holidays are available?">
+                <strong>Leave &amp; Public Holidays</strong>
+                <span>Casual, sick, bereavement, marriage, and annual holidays</span>
+              </button>
+              <button type="button" class="faq-item" data-q="How do I apply for leave or inform my manager if I am sick?">
+                <strong>Applying for Leave &amp; Sick Notice</strong>
+                <span>Advance notice, manager approval, and emergency steps</span>
+              </button>
+              <button type="button" class="faq-item" data-q="What are the attendance and work from home rules?">
+                <strong>Work From Home &amp; Attendance</strong>
+                <span>Remote eligibility, short leave, and check-in rules</span>
+              </button>
+              <button type="button" class="faq-item" data-q="What are the workplace conduct and dress code rules?">
+                <strong>Workplace Conduct &amp; Dress Code</strong>
+                <span>Standards across office, travel, and online work</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-shell">
+            <div class="shell-banner">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              <span id="handbookStatus">Company Handbook &bull; Ready to answer</span>
+            </div>
+
+            <form id="askForm" class="inner-box">
+              <textarea
+                id="questionInput"
+                rows="1"
+                placeholder="Ask me anything ..."
+                aria-label="Ask an employee question"
+                required
+              ></textarea>
+
+              <div class="inner-toolbar">
+                <div class="toolbar-left">
+                  <button
+                    type="button"
+                    id="faqToggleBtn"
+                    class="pill-chip"
+                    title="Frequently asked questions"
+                    aria-label="Show frequently asked questions"
+                    aria-expanded="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18h6"></path>
+                      <path d="M10 22h4"></path>
+                      <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                    </svg>
+                    <span>FAQs</span>
+                  </button>
+                </div>
+
+                <button type="submit" id="sendBtn" class="send-circle" aria-label="Send question">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Topic Search Command Palette -->
   <div id="topicsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-search-row">
@@ -197,7 +290,7 @@
         <input type="text" id="topicSearchInput" placeholder="Filter employee handbook topics..." aria-label="Filter topics" />
         <button type="button" id="closeTopicsBtn" class="esc-btn">ESC</button>
       </div>
-      <div id="modalTitle" class="modal-section-label">Suggested Employee Questions</div>
+      <div id="modalTitle" class="modal-section-label">Common Employee Questions</div>
       <div id="modalTopicsList" class="modal-list">
         <button type="button" class="modal-item" data-q="What are the working hours and late arrival rules?">
           <strong>Working Hours &amp; Grace Period</strong>
