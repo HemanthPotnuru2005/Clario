@@ -27,8 +27,10 @@ def _prefer_ipv4() -> None:
 _prefer_ipv4()
 
 import rag  # noqa: E402
+from sample import start_keep_alive_thread  # noqa: E402
 
 app = Flask(__name__)
+start_keep_alive_thread(interval_seconds=600, initial_delay=60)
 
 
 def answer_from_rag(question: str) -> dict:

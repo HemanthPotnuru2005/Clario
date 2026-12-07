@@ -51,10 +51,16 @@ def ping_once(health_url: str, timeout: int = 15) -> bool:
         return False
 
 
-def run_keep_alive(base_url: str, interval_seconds: int = DEFAULT_INTERVAL_SECONDS) -> None:
+def run_keep_alive(
+    base_url: str,
+    interval_seconds: int = DEFAULT_INTERVAL_SECONDS,
+    initial_delay: int = 0,
+) -> None:
     """Continuously ping the deployed Render URL on a fixed interval."""
     health_url = build_health_url(base_url)
     print(f"Keep-alive started for {health_url} every {interval_seconds}s", flush=True)
+    if initial_delay > 0:
+        time.sleep(initial_delay)
     while True:
         ping_once(health_url)
         time.sleep(interval_seconds)
@@ -63,6 +69,7 @@ def run_keep_alive(base_url: str, interval_seconds: int = DEFAULT_INTERVAL_SECON
 def start_keep_alive_thread(
     base_url: str | None = None,
     interval_seconds: int = DEFAULT_INTERVAL_SECONDS,
+    initial_delay: int = 60,
 ) -> threading.Thread | None:
     """Optional daemon thread helper when RENDER_EXTERNAL_URL is set."""
     target = (base_url or os.environ.get("RENDER_EXTERNAL_URL") or "").strip()
@@ -71,7 +78,7 @@ def start_keep_alive_thread(
 
     thread = threading.Thread(
         target=run_keep_alive,
-        args=(target, interval_seconds),
+        args=(target, interval_seconds, initial_delay),
         daemon=True,
         name="clario-keep-alive",
     )
