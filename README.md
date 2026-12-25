@@ -1,165 +1,298 @@
-# Clario – AI Employee Knowledge Assistant
 
-Clario is an AI-powered employee knowledge assistant built using **Retrieval-Augmented Generation (RAG)**. It allows employees to interact with company documents through a simple chat interface and get answers to their questions without manually searching through lengthy PDF files.
+# Clario — AI Employee Knowledge Assistant
 
-## 🎯 Project Goal
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)
+![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square)
+![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=flat-square)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel)
 
-The goal of Clario is to make company information easily accessible to employees.
+**Less searching, more clarity.**
 
-Employees often need to go through lengthy handbooks, company policies, and rulebooks to find specific information. This process can be time-consuming.
+## Overview
 
-Clario simplifies this experience by allowing employees to ask questions in natural language and receive relevant answers based on company documents.
+Clario is an AI-powered employee knowledge assistant designed to simplify access to organizational information through Retrieval-Augmented Generation (RAG).
 
-**Instead of reading the entire PDF, employees can simply ask Clario.**
+Instead of manually searching through lengthy employee handbooks, policy documents, and rulebooks, employees can ask questions in natural language and receive relevant, context-aware answers grounded in company documentation.
 
-## ✨ Key Features
+The application integrates large language models, vector embeddings, semantic search, and document retrieval into an interactive web-based chat interface.
 
-- **AI-Powered Question Answering:** Ask questions about company policies and employee rules using natural language.
-- **Retrieval-Augmented Generation (RAG):** Retrieves relevant information from company documents before generating answers.
-- **PDF Document Processing:** Loads and processes company handbook PDF documents.
-- **Semantic Search:** Uses vector embeddings to find relevant document content.
-- **Context-Based Responses:** Generates answers using retrieved document context.
-- **Source Context:** Returns relevant document excerpts alongside answers.
-- **Interactive Chat Interface:** Provides a simple interface for employees to interact with the assistant.
+## Live Demo
 
-## 🛠️ Tech Stack
+Clario is deployed on Vercel and accessible through a web browser.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Flask | Backend and API |
-| LangChain | RAG pipeline and LLM integration |
-| LangGraph | LLM workflow management |
-| Groq | LLM inference |
-| Google Gemini Embeddings | Text embeddings |
-| FAISS | Vector storage and similarity search |
-| PyPDF | PDF document loading |
-| HTML, CSS, JavaScript | Frontend interface |
+**Live Application:** [Launch Clario](YOUR_VERCEL_URL)
 
-## ⚙️ How It Works
+## Key Features
 
-Clario follows a Retrieval-Augmented Generation workflow.
+- **AI-Powered Question Answering** — Understands natural language queries related to employee policies and organizational rules.
+- **Retrieval-Augmented Generation (RAG)** — Retrieves relevant document context before generating responses.
+- **PDF Document Processing** — Extracts and processes information from employee handbooks.
+- **Semantic Search** — Identifies relevant information based on meaning rather than exact keyword matches.
+- **Vector-Based Retrieval** — Uses FAISS for efficient similarity search.
+- **Context-Grounded Responses** — Generates answers based on retrieved document content.
+- **Source Transparency** — Provides relevant source excerpts alongside generated responses.
+- **Interactive Chat Interface** — Offers a user-friendly conversational experience.
+- **Cloud Deployment** — Hosted on Vercel for web-based accessibility.
 
-1. **Document Loading:** Loads the employee handbook PDF.
-2. **Text Extraction:** Extracts text from the PDF document.
-3. **Text Chunking:** Splits the extracted text into smaller chunks.
-4. **Embedding Generation:** Converts text chunks into vector embeddings using Google Gemini.
-5. **Vector Storage:** Stores embeddings in a FAISS vector store.
-6. **Information Retrieval:** Retrieves the four most relevant chunks based on the employee's question.
-7. **Answer Generation:** Sends the retrieved context and question to the Groq-powered LLM.
-8. **Response Delivery:** Returns the generated answer and relevant source excerpts through the chat interface.
+## Technology Stack
 
-## 📁 Project Structure
+| Category | Technology |
+| --- | --- |
+| Programming Language | Python |
+| Backend Framework | Flask |
+| AI Framework | LangChain |
+| Workflow Orchestration | LangGraph |
+| LLM Inference | Groq |
+| Language Model | OpenAI GPT-OSS 120B |
+| Embedding Model | Google Gemini Embeddings |
+| Vector Store | FAISS |
+| Document Processing | PyPDF |
+| Frontend | HTML, CSS, JavaScript |
+| UI Development | Google Antigravity |
+| Deployment | Vercel |
+| Version Control | Git and GitHub |
+
+## System Architecture
+
+Clario uses a Retrieval-Augmented Generation architecture consisting of two primary pipelines: document indexing and query processing.
+
+### Document Indexing Pipeline
+
+```mermaid
+flowchart TD
+    A[Employee Handbook PDF] --> B[Document Loading]
+    B --> C[Text Extraction]
+    C --> D[Text Chunking]
+    D --> E[Google Gemini Embeddings]
+    E --> F[FAISS Vector Store]
+```
+
+### Query Processing Pipeline
+
+```mermaid
+flowchart TD
+    A[User Question] --> B[Chat Interface]
+    B --> C[Flask Backend]
+    C --> D[Query Embedding]
+    D --> E[FAISS Similarity Search]
+    E --> F[Relevant Document Chunks]
+    F --> G[Context and User Question]
+    G --> H[LangGraph Workflow]
+    H --> I[Groq LLM]
+    I --> J[Generated Answer and Source Context]
+    J --> K[Chat Interface]
+```
+
+## How It Works
+
+1. **Document Loading:** The employee handbook is loaded into the application.
+2. **Text Extraction:** Text is extracted from the PDF using a document loader.
+3. **Text Chunking:** The extracted content is divided into smaller, manageable segments.
+4. **Embedding Generation:** Google Gemini converts the text chunks into numerical vector representations.
+5. **Vector Indexing:** The generated embeddings are indexed using FAISS.
+6. **Query Processing:** The user's question is converted into a vector representation.
+7. **Context Retrieval:** FAISS retrieves the four most relevant document chunks through similarity search.
+8. **Response Generation:** The retrieved context and user question are passed to the language model through the LangGraph workflow.
+9. **Response Delivery:** The generated answer and relevant source context are displayed in the chat interface.
+
+## Project Structure
 
 ```text
 Clario/
 │
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── ...
+├── .github/
+│   └── workflows/              # GitHub workflow configurations
+│
+├── static/                     # Frontend static assets
+│   ├── css/                    # Stylesheets
+│   └── js/                     # Client-side JavaScript
 │
 ├── templates/
-│   └── index.html
+│   └── index.html              # Main chat interface
 │
-├── Employee_Rules_Handbook.pdf
-├── app.py
-├── llm.py
-├── rag.py
-├── requirements.txt
-├── .env
-├── .gitignore
-└── README.md
+├── Employee_Rules_Handbook.pdf # Knowledge source
+├── app.py                      # Flask application
+├── llm.py                      # LLM integration and workflow
+├── rag.py                      # Document processing and retrieval
+├── sample.py                   # Auxiliary script
+├── requirements.txt            # Python dependencies
+├── .python-version             # Python version configuration
+├── .gitignore                  # Git exclusion rules
+└── README.md                   # Project documentation
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
-### 1. Clone the repository
+Follow the instructions below to run Clario in your local development environment.
+
+### Prerequisites
+
+- Python
+- Git
+- Groq API key
+- Google Gemini API key
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/HemanthPotnuru2005/Clario.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd Clario
 ```
 
-### 3. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+Activate the virtual environment.
 
-**Windows:**
-```bash
-venv\Scripts\activate
+**Windows (PowerShell):**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows (Command Prompt):**
+
+```cmd
+venv\Scripts\activate.bat
 ```
 
 **macOS / Linux:**
+
 ```bash
 source venv/bin/activate
 ```
 
-### 4. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env` file in the root directory.
-
-Add your API keys:
+Create a `.env` file in the root directory and add the following environment variables:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 GOOGLE_API_KEY=your_google_api_key
 ```
 
-### 6. Run the application
+API keys can be obtained from:
+
+- [Groq Console](https://console.groq.com/keys)
+- [Google AI Studio](https://aistudio.google.com/apikey)
+
+Never commit API keys or the `.env` file to version control.
+
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
+Open the following URL in your browser:
 
 ```text
 http://localhost:5000
 ```
 
-## 🔑 Environment Variables
+## Environment Variables
 
-| Variable | Purpose |
-|---|---|
-| GROQ_API_KEY | Access Groq's language model |
-| GOOGLE_API_KEY | Generate text embeddings using Google Gemini |
+| Variable | Description | Required |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Authenticates requests to Groq's LLM inference service. | Yes |
+| `GOOGLE_API_KEY` | Authenticates requests to Google's embedding service. | Yes |
 
-## 🔮 Future Improvements
+## Example Queries
 
-- Support uploading multiple company documents.
-- Add conversational memory for follow-up questions.
-- Implement hybrid search combining keyword and vector retrieval.
-- Add a reranking system to improve retrieval accuracy.
-- Implement RAG evaluation for answer quality and relevance.
-- Improve source citations with document page references.
-- Add employee authentication and role-based document access.
+Employees can interact with Clario using questions such as:
 
-## 💡 Why Clario?
+- What is the company's leave policy?
+- What are the standard working hours?
+- What are the employee attendance rules?
+- What is the company's code of conduct?
+- What are the rules regarding workplace behavior?
+- How can an employee apply for leave?
 
-Clario focuses on solving a practical workplace problem: making company knowledge easier to access.
+Responses depend on the information available in the underlying employee handbook.
 
-It demonstrates how Large Language Models, vector databases, and Retrieval-Augmented Generation can be combined to build a useful AI-powered application.
+## User Interface
 
-**Clario – Less searching, more clarity.**
+The frontend is built using HTML, CSS, and JavaScript, with Google Antigravity used as an AI-assisted development environment for designing and implementing the user interface.
+
+The interface focuses on simplicity, accessibility, and a conversational experience that allows users to interact with organizational knowledge without requiring technical expertise.
+
+## Deployment
+
+Clario is deployed on Vercel.
+
+| Configuration | Details |
+| --- | --- |
+| Hosting Platform | Vercel |
+| Application Framework | Flask |
+| Deployment Status | Deployed |
+| Environment Configuration | Vercel Environment Variables |
+
+The application requires the Groq and Google API keys to be configured securely within the deployment environment.
+
+## Use Cases
+
+Clario demonstrates how AI-powered knowledge retrieval can support:
+
+- Employee onboarding
+- Human resources assistance
+- Internal knowledge management
+- Company policy discovery
+- Employee self-service support
+- Organizational document question answering
+
+## Current Limitations
+
+- The knowledge base is currently centered around the provided employee handbook.
+- Response quality depends on document content and retrieval accuracy.
+- External API availability and rate limits may affect application performance.
+- Generated responses should be verified against official company documentation when used for important decisions.
+
+## Roadmap
+
+The following improvements are planned for future development:
+
+- [ ] Support multiple documents and dynamic PDF uploads.
+- [ ] Implement conversational memory for follow-up questions.
+- [ ] Introduce hybrid search combining keyword and semantic retrieval.
+- [ ] Integrate document reranking to improve retrieval relevance.
+- [ ] Add page-level source citations.
+- [ ] Implement RAG evaluation for answer accuracy and faithfulness.
+- [ ] Optimize document indexing and embedding caching.
+- [ ] Add employee authentication and role-based access control.
+- [ ] Implement automated testing and continuous integration.
+- [ ] Introduce response streaming and performance monitoring.
+
+## Learning Objectives
+
+Clario was developed to explore the practical implementation of modern AI engineering concepts, including:
+
+- Retrieval-Augmented Generation architecture
+- Large language model integration
+- Vector embeddings and semantic similarity
+- Document processing and knowledge retrieval
+- LangGraph workflow orchestration
+- Full-stack AI application development
+- AI-assisted frontend development
+- Cloud deployment
+
+## Author
+
+**Hemanth Potnuru**
+
+[GitHub Profile](https://github.com/HemanthPotnuru2005)
 
 ---
 
-**Author:** Hemanth Potnuru
-
-**GitHub:** https://github.com/HemanthPotnuru2005
+**Clario — Making organizational knowledge more accessible through AI.**
